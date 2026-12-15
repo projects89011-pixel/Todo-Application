@@ -1,4 +1,3 @@
-/** "Connect GitHub" dialog and the sync status panel. */
 (function (app) {
   'use strict';
 
@@ -12,8 +11,6 @@
   const error = $('#github-error');
   const field = (name) => form.elements.namedItem(name);
   let target = null;
-
-  /** On https://<owner>.github.io/<repo>/ the location tells us both names. */
   function detect() {
     const host = location.hostname.match(/^([^.]+)\.github\.io$/i);
     return {
@@ -120,8 +117,6 @@
   });
 
   $('#sync-btn').addEventListener('click', () => (target ? sync.run() : null));
-
-  // Reconnect on load: saved settings, or the repository that hosts this page.
   const initial = savedTarget() || detect();
   if (initial.owner) {
     target = initial;
@@ -130,7 +125,6 @@
       const status = $('#sync-status');
       status.dataset.state = 'error';
       status.textContent = failure.message;
-      // Stay connected so "Sync now" can retry once the cause is fixed.
       sync.connect({ target: initial, token: savedToken(), canWrite: Boolean(savedToken()) });
     });
   }
