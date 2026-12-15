@@ -1,4 +1,3 @@
-/** Rendering. User text is only ever assigned with textContent. */
 (function (app) {
   'use strict';
 
@@ -94,7 +93,6 @@
     const focusKey = list.contains(active) ? active.dataset.key : null;
     const selection = focusKey && active.type === 'text' ? [active.selectionStart, active.selectionEnd] : null;
 
-    // A task being edited stays on screen even if it stops matching the filters.
     const edited = editing && allTasks.find((task) => task.id === editing.id);
     if (edited && !visible.includes(edited)) visible.unshift(edited);
 
