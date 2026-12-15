@@ -28,7 +28,7 @@ This is a todo app I built with plain HTML, CSS and JavaScript. There is no fram
 | ➕ **Add tasks**<br>Type a name, pick a priority | ✏️ **Edit tasks**<br>Change the name or priority | 🗑️ **Delete safely**<br>A dialog asks you to confirm |
 | ✅ **Complete or reopen**<br>One tick on the checkbox | 🗂️ **Three views**<br>All, Pending, Completed, with counts | 🚦 **Priority**<br>🔴 High · 🟠 Medium · 🔵 Low |
 | 🕒 **Creation date**<br>Shown on every task | 🔎 **Search**<br>Find tasks as you type | ↕️ **Filter and sort**<br>By priority, date or title |
-| 📱 **Responsive**<br>Phone, tablet and desktop | 🌗 **Light and dark**<br>Follows your device | 📡 **Works offline**<br>Syncs when you are back online |
+| 📱 **Responsive**<br>Phone, tablet and desktop | 🌙 **Dark theme**<br>Easy on the eyes | 📡 **Works offline**<br>Syncs when you are back online |
 
 ## Built with
 
@@ -45,11 +45,9 @@ This is a todo app I built with plain HTML, CSS and JavaScript. There is no fram
 |:---:|:---:|
 | <img src="screenshots/tablet.png" alt="Tablet" width="380"> | <img src="screenshots/mobile.png" alt="Mobile" width="200"> |
 
-| Dark mode | Delete confirmation |
+| Delete confirmation | GitHub settings |
 |:---:|:---:|
-| <img src="screenshots/desktop-dark.png" alt="Dark mode" width="380"> | <img src="screenshots/delete-confirmation.png" alt="Delete confirmation" width="200"> |
-
-<p align="center"><img src="screenshots/github-settings.png" alt="GitHub settings" width="560"></p>
+| <img src="screenshots/delete-confirmation.png" alt="Delete confirmation" width="200"> | <img src="screenshots/github-settings.png" alt="GitHub settings" width="380"> |
 
 *The screenshots use sample tasks.*
 
