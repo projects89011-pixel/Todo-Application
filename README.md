@@ -1,22 +1,3 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="Todo List" width="100%">
-
-<br>
-
-![HTML5](https://img.shields.io/badge/HTML5-e34f26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572b6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=white)
-
-### [▶ Open the live app](https://projects89011-pixel.github.io/Todo-Application/)
-
-<img src="screenshots/desktop.png" alt="Todo List on desktop" width="860">
-
-</div>
-
----
-
 ## About
 
 This is a todo app I built with plain HTML, CSS and JavaScript. There is no framework, no build step and no server. Your tasks are saved in `data/tasks.json` inside this repository, and the app reads and writes that file through the GitHub REST API.
