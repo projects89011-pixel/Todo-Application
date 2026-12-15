@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A todo list that keeps its data in a JSON file on GitHub.">
+  <title>Todo list</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e63'/%3E%3Cpath d='M9 17l5 5 10-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9m0-5v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5m0 5v-5h-5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <h1>Todo list</h1>
+      <p class="progress-text" id="progress-text"></p>
+    </header>
+
+    <section class="sync" aria-labelledby="sync-heading">
+      <h2 id="sync-heading">GitHub storage</h2>
+      <p class="sync-status" id="sync-status" role="status" data-state="local">Saved in this browser only.</p>
+      <p class="sync-file" id="sync-file" hidden></p>
+      <div class="sync-actions">
+        <button type="button" class="btn" id="connect-btn">Connect GitHub</button>
+        <button type="button" class="btn btn-quiet" id="sync-btn" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg>Sync now
+        </button>
+      </div>
+    </section>
+
+    <main>
+      <form class="composer" id="add-form" novalidate>
+        <label for="new-title">New task</label>
+        <input id="new-title" name="title" type="text" maxlength="200" placeholder="What needs doing?" autocomplete="off" aria-describedby="title-error">
+        <p class="field-error" id="title-error" role="alert" hidden>Type a task name before adding it.</p>
+        <div class="composer-row">
+          <fieldset class="segmented">
+            <legend>Priority</legend>
+            <label><input type="radio" name="priority" value="high"><span>High</span></label>
+            <label><input type="radio" name="priority" value="medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="priority" value="low"><span>Low</span></label>
+          </fieldset>
+          <button type="submit" class="btn btn-primary">Add task</button>
+        </div>
+      </form>
+
+      <div class="tabs" role="group" aria-label="Show tasks">
+        <button type="button" data-status="all" aria-pressed="true">All <span id="count-all">0</span></button>
+        <button type="button" data-status="pending" aria-pressed="false">Pending <span id="count-pending">0</span></button>
+        <button type="button" data-status="completed" aria-pressed="false">Completed <span id="count-completed">0</span></button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span class="visually-hidden">Search tasks</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Search tasks" autocomplete="off">
+        </label>
+        <label class="control">
+          <span>Priority</span>
+          <select id="filter-priority">
+            <option value="all">All</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Sort</span>
+          <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="priority-desc">Priority: high to low</option>
+            <option value="priority-asc">Priority: low to high</option>
+            <option value="title">Title: A to Z</option>
+          </select>
+        </label>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title" id="empty-title"></p>
+        <p id="empty-text"></p>
+        <button type="button" class="btn" id="clear-filters" hidden>Clear search and filters</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <form method="dialog">
+      <h2 id="delete-heading">Delete this task?</h2>
+      <p id="delete-text"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" autofocus>Keep task</button>
+        <button class="btn btn-danger" value="confirm">Delete task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="github-dialog" aria-labelledby="github-heading">
+    <form id="github-form" novalidate>
+      <h2 id="github-heading">Connect GitHub</h2>
+      <p>Tasks are saved to a JSON file in your repository.</p>
+      <div class="field-grid">
+        <label>Owner (username)<input name="owner" required autocomplete="off" spellcheck="false"></label>
+        <label>Repository<input name="repo" required autocomplete="off" spellcheck="false"></label>
+        <label>Branch<input name="branch" required autocomplete="off" spellcheck="false"></label>
+        <label>File path<input name="path" required autocomplete="off" spellcheck="false"></label>
+      </div>
+      <label>Personal access token
+        <input name="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help">
+      </label>
+      <p class="hint" id="token-help">Use a fine-grained token limited to this repository, with Contents set to read and write. It stays in your browser and is sent only to api.github.com. Leave empty to read a public repository.</p>
+      <label class="check"><input type="checkbox" name="remember"> Remember the token on this device</label>
+      <p class="field-error" id="github-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="disconnect-btn" hidden>Disconnect</button>
+        <button type="button" class="btn" id="cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-btn">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+  <noscript><p class="toast show">This app needs JavaScript.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
