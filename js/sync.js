@@ -28,6 +28,22 @@
   }
 
   /**
+   * New base for read-only mode: take GitHub's version of every task that
+   * matches, and keep the old one where a local change is still unsaved.
+   */
+  function partialBase(base, merged, remote) {
+    const index = (list) => new Map(list.map((task) => [task.id, task]));
+    const [b, m, r] = [index(base), index(merged), index(remote)];
+    const ids = new Set([...b.keys(), ...m.keys(), ...r.keys()]);
+    return [...ids].map((id) => {
+      const mine = m.get(id);
+      const theirs = r.get(id);
+      const matches = (!mine && !theirs) || (mine && theirs && tasks.equal([mine], [theirs]));
+      return matches ? theirs : b.get(id);
+    }).filter(Boolean);
+  }
+
+  /**
    * Read, merge, write. GitHub answers 409 (or 422) when the file changed
    * after it was read; re-reading and merging again resolves the conflict.
    */
@@ -35,11 +51,15 @@
     const { target, token, canWrite } = current;
     for (let attempt = 1; ; attempt += 1) {
       const remote = await github.read(target, token);
-      const merged = tasks.merge(base, local, remote.tasks);
+      // A missing file is never treated as "everything was deleted".
+      const known = remote.sha ? base : [];
+      const merged = tasks.merge(known, local, remote.tasks);
       const dirty = !tasks.equal(merged, remote.tasks);
 
       if (!dirty) return { merged, agreed: remote.tasks, sha: remote.sha, pending: false };
-      if (!canWrite) return { merged, agreed: remote.tasks, sha: remote.sha, pending: true, base };
+      if (!canWrite) {
+        return { merged, agreed: partialBase(known, merged, remote.tasks), sha: remote.sha, pending: true };
+      }
 
       try {
         const sha = await github.write(target, token, merged, remote.sha, commitMessage(remote.tasks, merged));
@@ -73,8 +93,7 @@
 
       // Re-apply anything the user changed while the request was in flight.
       const latest = tasks.merge(snapshot, store.tasks, result.merged);
-      // Without write access, keep the old base so unsaved edits stay pending.
-      store.applySync(latest, result.pending ? base : result.agreed, key);
+      store.applySync(latest, result.agreed, key);
       if (current.canWrite && !tasks.equal(latest, result.merged)) again = true;
 
       const time = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date());
