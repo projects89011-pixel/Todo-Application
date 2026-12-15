@@ -1,11 +1,10 @@
-/** Keeps the local list and the JSON file on GitHub in step. */
 (function (app) {
   'use strict';
 
   const { store, tasks, github } = app;
   const MAX_ATTEMPTS = 5;
 
-  let connection = null;   // { target, token, canWrite }
+  let connection = null;   
   let report = () => {};
   let running = false;
   let again = false;
@@ -13,8 +12,6 @@
 
   const keyOf = ({ owner, repo, branch, path }) => `${owner}/${repo}@${branch}:${path}`.toLowerCase();
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  /** Describes the data commit, e.g. "data: add 1, update 2 task(s)". */
   function commitMessage(before, after) {
     const old = new Map(before.map((task) => [task.id, task]));
     const kept = after.filter((task) => old.has(task.id));
@@ -27,10 +24,6 @@
     return `data: ${summary.join(', ')} task(s) from Todo app`;
   }
 
-  /**
-   * New base for read-only mode: take GitHub's version of every task that
-   * matches, and keep the old one where a local change is still unsaved.
-   */
   function partialBase(base, merged, remote) {
     const index = (list) => new Map(list.map((task) => [task.id, task]));
     const [b, m, r] = [index(base), index(merged), index(remote)];
@@ -43,15 +36,10 @@
     }).filter(Boolean);
   }
 
-  /**
-   * Read, merge, write. GitHub answers 409 (or 422) when the file changed
-   * after it was read; re-reading and merging again resolves the conflict.
-   */
   async function exchange(current, local, base) {
     const { target, token, canWrite } = current;
     for (let attempt = 1; ; attempt += 1) {
       const remote = await github.read(target, token);
-      // A missing file is never treated as "everything was deleted".
       const known = remote.sha ? base : [];
       const merged = tasks.merge(known, local, remote.tasks);
       const dirty = !tasks.equal(merged, remote.tasks);
@@ -89,9 +77,7 @@
 
     try {
       const result = await exchange(current, snapshot, base);
-      if (connection !== current) return;   // settings changed while waiting
-
-      // Re-apply anything the user changed while the request was in flight.
+      if (connection !== current) return;   
       const latest = tasks.merge(snapshot, store.tasks, result.merged);
       store.applySync(latest, result.agreed, key);
       if (current.canWrite && !tasks.equal(latest, result.merged)) again = true;
