@@ -1,11 +1,8 @@
-/** Holds the task list and keeps a copy in localStorage for offline use. */
 (function (app) {
   'use strict';
 
   const KEY = 'todo-application:data';
   const listeners = new Set();
-
-  /** Storage can be blocked (private mode), so every access is guarded. */
   const storage = {
     get(area, key) {
       try { return window[area].getItem(key); } catch { return null; }
@@ -23,8 +20,8 @@
       const saved = JSON.parse(storage.get('localStorage', KEY) || '{}');
       return {
         tasks: app.tasks.normalize(saved.tasks),
-        base: app.tasks.normalize(saved.base),   // last version agreed with GitHub
-        target: String(saved.target || '')       // which file `base` belongs to
+        base: app.tasks.normalize(saved.base),   
+        target: String(saved.target || '')       
       };
     } catch {
       return { tasks: [], base: [], target: '' };
@@ -41,16 +38,12 @@
     get tasks() { return state.tasks; },
     get base() { return state.base; },
     get target() { return state.target; },
-
-    /** A change made by the user. */
     commit(tasks) {
       state = { ...state, tasks };
       const saved = persist();
       emit('user');
       return saved;
     },
-
-    /** The result of a sync with GitHub. */
     applySync(tasks, base, target) {
       state = { tasks, base, target };
       persist();
@@ -59,8 +52,6 @@
 
     subscribe(listener) { listeners.add(listener); }
   };
-
-  // Keep several open tabs consistent.
   window.addEventListener('storage', (event) => {
     if (event.key === KEY) {
       state = read();
