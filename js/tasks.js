@@ -1,4 +1,3 @@
-/** Pure task logic: no DOM, storage or network access. */
 (function (app) {
   'use strict';
 
@@ -88,11 +87,7 @@
     return a.every((task) => same(task, map.get(task.id)));
   };
 
-  /**
-   * Three-way merge. `base` is what both sides last agreed on.
-   * A side that did not change a task yields to the side that did.
-   * If both changed it, an edit beats a delete and the newer edit wins.
-   */
+ 
   function merge(base, local, remote) {
     const index = (list) => new Map(list.map((task) => [task.id, task]));
     const [b, l, r] = [index(base), index(local), index(remote)];
