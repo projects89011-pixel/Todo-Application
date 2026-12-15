@@ -39,17 +39,6 @@ This is a todo app I built with plain HTML, CSS and JavaScript. There is no fram
 | JavaScript | App logic and the GitHub API calls (Fetch) |
 | GitHub | Source code, hosting (Pages) and data storage |
 
-## Screenshots
-
-| Tablet | Mobile |
-|:---:|:---:|
-| <img src="screenshots/tablet.png" alt="Tablet" width="380"> | <img src="screenshots/mobile.png" alt="Mobile" width="200"> |
-
-| Delete confirmation | GitHub settings |
-|:---:|:---:|
-| <img src="screenshots/delete-confirmation.png" alt="Delete confirmation" width="200"> | <img src="screenshots/github-settings.png" alt="GitHub settings" width="380"> |
-
-*The screenshots use sample tasks.*
 
 ## Project structure
 
