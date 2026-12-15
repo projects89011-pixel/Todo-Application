@@ -1,6 +1,6 @@
 # Todo list
 
-A todo application built with **HTML5, CSS3 and vanilla JavaScript**. Task data is stored in a JSON file in this repository through the **GitHub Contents API**. There are no frameworks, build steps, databases or backend services.
+A todo application built with HTML5, CSS3 and vanilla JavaScript. Task data is stored in a JSON file in this repository through the GitHub Contents API. There are no frameworks, build steps, databases or backend services.
 
 **Live app:** `https://<your-username>.github.io/todo-application/`
 
