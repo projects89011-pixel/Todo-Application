@@ -9,7 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
-### [▶ Open the live app](https://YOUR-USERNAME.github.io/todo-application/)
+### [▶ Open the live app](https://projects89011-pixel.github.io/Todo-Application/)
 
 <img src="screenshots/desktop.png" alt="Todo List on desktop" width="860">
 
@@ -81,7 +81,7 @@ todo-application/
 Create a new **public** repository called `todo-application`. Leave the README, .gitignore and licence options unticked. Then run this inside the project folder:
 
 ```bash
-git remote add origin https://github.com/YOUR-USERNAME/todo-application.git
+git remote add origin https://github.com/projects89011-pixel/Todo-Application.git
 git push -u origin main
 ```
 
@@ -90,7 +90,7 @@ git push -u origin main
 Open the repository, then **Settings → Pages**. Under **Build and deployment** pick **Deploy from a branch**, choose `main` and `/ (root)`, and press **Save**. After a minute or two your site is at:
 
 ```
-https://YOUR-USERNAME.github.io/todo-application/
+https://projects89011-pixel.github.io/Todo-Application/
 ```
 
 ### 3. Make an access token
