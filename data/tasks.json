@@ -7,7 +7,8 @@
       "priority": "high",
       "completed": true,
       "createdAt": "2026-12-15T04:53:16.606Z",
-      "updatedAt": "2026-12-15T04:56:06.788Z"
+      "updatedAt": "2026-12-15T04:56:06.788Z",
+      "dueDate": ""
     },
     {
       "id": "88c6a9cb-4598-4a29-bcf9-6af203f684fc",
@@ -15,7 +16,8 @@
       "priority": "medium",
       "completed": false,
       "createdAt": "2026-12-15T04:52:44.578Z",
-      "updatedAt": "2026-12-15T04:52:44.578Z"
+      "updatedAt": "2026-12-15T04:52:44.578Z",
+      "dueDate": ""
     },
     {
       "id": "4a2a680e-da0d-416e-a423-17e88134f1a3",
@@ -23,7 +25,8 @@
       "priority": "low",
       "completed": true,
       "createdAt": "2026-12-15T04:52:34.916Z",
-      "updatedAt": "2026-12-15T04:54:06.646Z"
+      "updatedAt": "2026-12-15T04:54:06.646Z",
+      "dueDate": ""
     },
     {
       "id": "d3e9033f-800e-4bb2-bb72-085ac3fa63be",
@@ -31,7 +34,17 @@
       "priority": "low",
       "completed": false,
       "createdAt": "2026-12-15T04:52:18.450Z",
-      "updatedAt": "2026-12-15T04:52:24.953Z"
+      "updatedAt": "2026-12-15T04:52:24.953Z",
+      "dueDate": ""
+    },
+    {
+      "id": "e3bcbb10-90c5-465c-8e0f-559ac5a7cb1e",
+      "title": "gta6",
+      "priority": "medium",
+      "completed": false,
+      "createdAt": "2026-12-16T05:17:22.829Z",
+      "updatedAt": "2026-12-16T05:17:22.829Z",
+      "dueDate": "2026-12-19"
     }
   ]
 }
