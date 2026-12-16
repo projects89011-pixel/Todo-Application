@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "tasks": []
+  "tasks": [
+    {
+      "id": "4025bb25-f798-475a-b64b-6444d79a42ce",
+      "title": "movie",
+      "priority": "high",
+      "completed": false,
+      "createdAt": "2026-12-16T15:03:41.875Z",
+      "updatedAt": "2026-12-16T15:03:41.875Z",
+      "dueDate": "2026-12-24"
+    }
+  ]
 }
