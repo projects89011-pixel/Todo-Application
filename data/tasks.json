@@ -1,23 +1,4 @@
 {
   "version": 1,
-  "tasks": [
-    {
-      "id": "88c6a9cb-4598-4a29-bcf9-6af203f684fc",
-      "title": "coding",
-      "priority": "medium",
-      "completed": true,
-      "createdAt": "2026-12-15T04:52:44.578Z",
-      "updatedAt": "2026-12-16T14:43:50.846Z",
-      "dueDate": ""
-    },
-    {
-      "id": "e3bcbb10-90c5-465c-8e0f-559ac5a7cb1e",
-      "title": "gta6",
-      "priority": "medium",
-      "completed": false,
-      "createdAt": "2026-12-16T05:17:22.829Z",
-      "updatedAt": "2026-12-16T05:17:22.829Z",
-      "dueDate": "2026-12-19"
-    }
-  ]
+  "tasks": []
 }
