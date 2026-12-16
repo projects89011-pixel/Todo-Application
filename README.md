@@ -1,6 +1,6 @@
 # Todo list
 
-A todo application built with HTML5, CSS3 and vanilla JavaScript. Task data is stored in a JSON file in this repository through the GitHub Contents API. There are no frameworks, build steps, databases or backend services.
+A todo application built with **HTML5, CSS3 and vanilla JavaScript**. Task data is stored in a JSON file in this repository through the **GitHub Contents API**. There are no frameworks, build steps, databases or backend services.
 
 **Live app:** `https://<your-username>.github.io/todo-application/`
 
@@ -20,68 +20,62 @@ A todo application built with HTML5, CSS3 and vanilla JavaScript. Task data is s
 
 ```
 todo-application/
-├── index.html           page and dialogs
-├── css/
-│   └── styles.css       colours, layout, responsive rules
+├── index.html          Page structure and dialogs
+├── css/styles.css      Design tokens, layout, responsive rules
 ├── js/
-│   ├── config.js        default repo, branch and file path
-│   ├── tasks.js         add, filter, sort and merge logic
-│   ├── store.js         app state and local copy
-│   ├── github.js        GitHub API calls
-│   ├── sync.js          read, merge, save, retry on conflict
-│   ├── ui.js            draws the task list
-│   ├── app.js           buttons, forms and clicks
-│   └── settings.js      "Connect GitHub" dialog
-├── data/
-│   └── tasks.json       your tasks
+│   ├── config.js       Default repository, branch and file path
+│   ├── tasks.js        Pure task logic: create, filter, sort, merge
+│   ├── store.js        State and localStorage cache
+│   ├── github.js       GitHub REST API client (Fetch)
+│   ├── sync.js         Read, merge, write and conflict retry
+│   ├── ui.js           Rendering
+│   ├── app.js          User interactions
+│   └── settings.js     GitHub connection dialog and status
+├── data/tasks.json     Task data
 └── screenshots/
 ```
 
-## Get it online
+## Setup
 
-### 1. Put the code on GitHub
+### 1. Publish the code
 
-Create a new **public** repository called `todo-application`. Leave the README, .gitignore and licence options unticked. Then run this inside the project folder:
+Create an empty **public** repository named `todo-application` on GitHub (no README, licence or .gitignore). Then, in this folder:
 
 ```bash
-git remote add origin https://github.com/projects89011-pixel/Todo-Application.git
+git remote add origin https://github.com/<your-username>/todo-application.git
 git push -u origin main
 ```
 
 ### 2. Turn on GitHub Pages
 
-Open the repository, then **Settings → Pages**. Under **Build and deployment** pick **Deploy from a branch**, choose `main` and `/ (root)`, and press **Save**. After a minute or two your site is at:
+In the repository: **Settings → Pages → Build and deployment**. Choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**. The first build takes a minute or two.
 
-```
-https://projects89011-pixel.github.io/Todo-Application/
-```
+### 3. Create an access token
 
-### 3. Make an access token
+GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
 
-Go to **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-
-- Repository access: **Only select repositories**, then `todo-application`
-- Permissions: **Contents → Read and write**
-- Expiry: pick a short one
+- Repository access: **Only select repositories** → `todo-application`
+- Repository permissions: **Contents → Read and write**
+- Set a short expiry date
 
 ### 4. Connect the app
 
-Open your live site, press **Connect GitHub**, paste the token and save. The status line should say **Synced**. From then on every change is saved to `data/tasks.json`.
+Open the live app, select **GitHub settings**, paste the token and save. On GitHub Pages the owner and repository are filled in from the address.
 
-### Run it on your computer
+### Run locally
 
-Double-click `index.html`. To use GitHub storage, type your username and repository into the **Connect GitHub** box.
+Open `index.html` in a browser. To use GitHub storage, enter your username and repository in **Connect GitHub**.
 
-## How the data is stored
+## How data storage works
 
-Tasks live in `data/tasks.json`:
+`data/tasks.json`:
 
 ```json
 {
   "version": 1,
   "tasks": [
     {
-      "id": "3f0c9a1e",
+      "id": "3f0c…",
       "title": "Submit the project",
       "priority": "high",
       "completed": false,
@@ -92,77 +86,53 @@ Tasks live in `data/tasks.json`:
 }
 ```
 
-The app uses the GitHub **Contents API**:
+| Step | Request |
+|------|---------|
+| Read the file and its SHA | `GET /repos/{owner}/{repo}/contents/data/tasks.json?ref=main` |
+| Write the file | `PUT /repos/{owner}/{repo}/contents/data/tasks.json` with `message`, `content` (base64), `sha`, `branch` |
 
-| Action | Request |
-|--------|---------|
-| Read the file and get its SHA | `GET /repos/{owner}/{repo}/contents/data/tasks.json` |
-| Save the file | `PUT /repos/{owner}/{repo}/contents/data/tasks.json` with the new content, the commit message, the branch and the SHA |
+### SHA and update conflicts
 
-### How a save travels
+GitHub accepts a write only if the `sha` sent matches the current file. If someone else changed the file, it answers `409` or `422`. The app then:
 
-```mermaid
-flowchart LR
-    A([You change a task]) --> B[(Saved in the browser)]
-    B --> C{GitHub connected?}
-    C -- No --> D([Stays in the browser])
-    C -- Yes --> E[GET tasks.json and its SHA]
-    E --> F[Merge with your changes]
-    F --> G[PUT tasks.json with the SHA]
-    G --> H([Saved as a commit])
-```
+1. Reads the latest file and SHA again (responses are never cached).
+2. Runs a three-way merge of the last synced version, the local tasks and the GitHub tasks.
+3. Writes the merged result, retrying up to five times with a short delay.
 
-### What happens when two saves clash
+A change on one side is kept. If both sides changed the same task, the newer edit wins, and an edit beats a delete. A missing file never counts as a deletion, and a file with invalid JSON is never overwritten.
 
-GitHub only accepts a save if the SHA you send matches the current file. If the file changed in the meantime (another tab, another device), GitHub replies with `409` or `422`.
+## Token security
 
-```mermaid
-sequenceDiagram
-    participant App
-    participant GitHub
-    App->>GitHub: GET tasks.json
-    GitHub-->>App: content + SHA abc
-    Note over GitHub: Another device saves, SHA is now def
-    App->>GitHub: PUT with SHA abc
-    GitHub-->>App: 409 conflict
-    App->>GitHub: GET tasks.json again
-    GitHub-->>App: content + SHA def
-    Note over App: Merge both versions
-    App->>GitHub: PUT with SHA def
-    GitHub-->>App: 200 saved
-```
-
-The app retries up to five times. If both sides edited the same task, the newer edit wins. It never overwrites a file with broken JSON, and a missing file is never treated as "delete everything".
-
-## Keeping your token safe
-
-- The token is never written in the code and never committed.
-- You paste it into the running app. It is kept for the current browser session, or on your device only if you tick **Remember**.
-- It is only sent to `api.github.com`. A content security policy blocks every other host.
+- No token is written in the source code or committed to the repository.
+- You type the token at runtime. It is kept for the browser session, or on the device only if you tick **Remember**.
+- It is sent only to `api.github.com`; a Content Security Policy blocks connections to other hosts.
 - **Disconnect** removes it.
+- All GitHub Pages sites of one account share a browser origin, so only remember the token if you trust your other Pages projects.
 
-## Things to know
+## Good to know
 
-- Without a token, the app can read a public repository but cannot save to it. Your changes stay in the browser.
-- Every save creates a commit such as `data: add 1 task(s) from Todo app`. If you want a clean code history, create a branch called `data` and use it in the settings.
-- In a public repository anyone can read your tasks. Don't store private information.
+- Without a token, a public repository is read only and your edits stay in the browser.
+- Every save is a commit on the data branch, named like `data: add 1 task(s) from Todo app`. To keep these out of the code history, create a `data` branch and set it as the branch in settings.
+- A public repository makes your tasks public. Do not store private information.
 
-## Tested
+## Testing
 
 Checked in Chromium against a simulated GitHub API: every feature above, two forced `409` conflicts, a corrupt and a missing data file, read-only mode, token handling, and layouts at 320, 390, 768 and 1280 px. It has not been run against a real GitHub account, so repeat the main steps after publishing.
 
-## Screenshots
+## Portal login and admin account setup (front-end demo)
 
-These use sample tasks and a simulated GitHub account.
+This version adds the requested two-step employee login and an admin account page:
 
-| Desktop | Dark theme |
-|---|---|
-| ![Desktop](screenshots/desktop.png) | ![Dark](screenshots/desktop-dark.png) |
+1. Open the app. Enter the portal password: `portal@2026`.
+2. Open `/admin/` (or select Admin on the todo page) and enter the admin PIN: `2468`.
+3. Create employee usernames and passwords in the admin page.
+4. Return to the portal and sign in with one of those employee accounts. There is no employee sign-up page.
+5. When adding or editing a task, set its expected completion date. The date is stored with the task and is included in GitHub JSON sync.
 
-| Tablet | Mobile |
-|---|---|
-| ![Tablet](screenshots/tablet.png) | ![Mobile](screenshots/mobile.png) |
+Change `PORTAL_PASSWORD` in `js/auth.js` and `ADMIN_PIN` in `admin/admin.js` before demonstrating the app.
 
-| GitHub settings | Delete confirmation |
-|---|---|
-| ![Settings](screenshots/github-settings.png) | ![Delete](screenshots/delete-confirmation.png) |
+**Important security limitation:** because this project is restricted to HTML, CSS and browser JavaScript with no backend, the portal password, admin PIN and employee credentials are stored/checked in browser code or localStorage. They are not secure authentication and must not be used for a real company portal or sensitive employee data. Anyone with access to the browser or source can inspect them. Proper secure authentication and protected admin access require a server/backend or an authentication provider.
+
+## GitHub read-only status
+
+The “Read only” status in the screenshot is not a task-app bug: it means the app can read the public GitHub JSON file but does not have permission to write changes. To enable saving changes to GitHub, connect a fine-grained personal access token for the target repository with **Contents: Read and write** permission. If no token is configured, tasks still save in that browser's localStorage, but they will not be committed to GitHub. Never paste a token into source files or commit it to GitHub.
