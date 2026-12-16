@@ -2,15 +2,6 @@
   "version": 1,
   "tasks": [
     {
-      "id": "4b5034c0-1c75-416b-bb47-3ceee7d69c0c",
-      "title": "football",
-      "priority": "high",
-      "completed": true,
-      "createdAt": "2026-12-15T04:53:16.606Z",
-      "updatedAt": "2026-12-15T04:56:06.788Z",
-      "dueDate": ""
-    },
-    {
       "id": "88c6a9cb-4598-4a29-bcf9-6af203f684fc",
       "title": "coding",
       "priority": "medium",
