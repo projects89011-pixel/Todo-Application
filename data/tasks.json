@@ -20,15 +20,6 @@
       "dueDate": ""
     },
     {
-      "id": "d3e9033f-800e-4bb2-bb72-085ac3fa63be",
-      "title": "gym",
-      "priority": "low",
-      "completed": false,
-      "createdAt": "2026-12-15T04:52:18.450Z",
-      "updatedAt": "2026-12-15T04:52:24.953Z",
-      "dueDate": ""
-    },
-    {
       "id": "e3bcbb10-90c5-465c-8e0f-559ac5a7cb1e",
       "title": "gta6",
       "priority": "medium",
