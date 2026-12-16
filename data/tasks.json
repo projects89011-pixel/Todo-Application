@@ -14,9 +14,9 @@
       "id": "1dd66205-315c-4c9a-8960-3be8cb8e6afe",
       "title": "turf",
       "priority": "medium",
-      "completed": false,
+      "completed": true,
       "createdAt": "2026-12-16T15:03:55.560Z",
-      "updatedAt": "2026-12-16T15:03:55.560Z",
+      "updatedAt": "2026-12-16T15:04:48.069Z",
       "dueDate": "2026-12-18"
     },
     {
