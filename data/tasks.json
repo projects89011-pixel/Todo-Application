@@ -20,15 +20,6 @@
       "dueDate": ""
     },
     {
-      "id": "4a2a680e-da0d-416e-a423-17e88134f1a3",
-      "title": "walking",
-      "priority": "low",
-      "completed": true,
-      "createdAt": "2026-12-15T04:52:34.916Z",
-      "updatedAt": "2026-12-15T04:54:06.646Z",
-      "dueDate": ""
-    },
-    {
       "id": "d3e9033f-800e-4bb2-bb72-085ac3fa63be",
       "title": "gym",
       "priority": "low",
