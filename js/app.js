@@ -4,8 +4,13 @@
   const { store, tasks, ui } = app;
   const { $ } = ui;
   const filters = { status: 'all', priority: 'all', query: '', sort: 'newest' };
+<<<<<<< HEAD
   let editing = null;      
   let enteringId = null;   
+=======
+  let editing = null;     
+  let enteringId = null;  
+>>>>>>> e953934 (Added authentication and admin panel features)
   let pendingDelete = null;
 
   const render = () => {
@@ -26,7 +31,7 @@
     event.preventDefault();
     const form = event.currentTarget;
     const input = $('#new-title');
-    const task = tasks.create(input.value, form.elements.priority.value);
+    const task = tasks.create(input.value, form.elements.priority.value, form.elements.dueDate.value);
     $('#title-error').hidden = Boolean(task);
     input.setAttribute('aria-invalid', String(!task));
     if (!task) return input.focus();
@@ -34,6 +39,7 @@
     filters.status = filters.status === 'completed' ? 'all' : filters.status;
     enteringId = task.id;
     input.value = '';
+    form.elements.dueDate.value = '';
     input.focus();
     save([task, ...store.tasks], 'Task added');
   });
@@ -42,6 +48,10 @@
     $('#title-error').hidden = true;
     event.target.removeAttribute('aria-invalid');
   });
+<<<<<<< HEAD
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
   const list = $('#task-list');
   const idOf = (node) => node.closest('.task').dataset.id;
 
@@ -68,7 +78,7 @@
     const task = store.tasks.find((item) => item.id === idOf(button));
     if (!task) return;
     if (action === 'edit') {
-      editing = { id: task.id, title: task.title, priority: task.priority };
+      editing = { id: task.id, title: task.title, priority: task.priority, dueDate: task.dueDate || '' };
       render();
       focusTask(task.id, 'title');
     } else if (action === 'delete') {
@@ -91,10 +101,10 @@
     event.preventDefault();
     const title = tasks.cleanTitle(editing.title);
     if (!title) return ui.toast('A task needs a name');
-    const { id, priority } = editing;
+    const { id, priority, dueDate } = editing;
     editing = null;
     if (store.tasks.some((task) => task.id === id)) {
-      save(tasks.update(store.tasks, id, { title, priority }), 'Task updated');
+      save(tasks.update(store.tasks, id, { title, priority, dueDate }), 'Task updated');
     } else {
       render();
     }

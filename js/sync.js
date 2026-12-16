@@ -4,7 +4,11 @@
   const { store, tasks, github } = app;
   const MAX_ATTEMPTS = 5;
 
+<<<<<<< HEAD
   let connection = null;   
+=======
+  let connection = null;  
+>>>>>>> e953934 (Added authentication and admin panel features)
   let report = () => {};
   let running = false;
   let again = false;
@@ -12,6 +16,10 @@
 
   const keyOf = ({ owner, repo, branch, path }) => `${owner}/${repo}@${branch}:${path}`.toLowerCase();
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+<<<<<<< HEAD
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
   function commitMessage(before, after) {
     const old = new Map(before.map((task) => [task.id, task]));
     const kept = after.filter((task) => old.has(task.id));
@@ -35,7 +43,10 @@
       return matches ? theirs : b.get(id);
     }).filter(Boolean);
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> e953934 (Added authentication and admin panel features)
   async function exchange(current, local, base) {
     const { target, token, canWrite } = current;
     for (let attempt = 1; ; attempt += 1) {
@@ -77,7 +88,12 @@
 
     try {
       const result = await exchange(current, snapshot, base);
+<<<<<<< HEAD
       if (connection !== current) return;   
+=======
+      if (connection !== current) return;  
+
+>>>>>>> e953934 (Added authentication and admin panel features)
       const latest = tasks.merge(snapshot, store.tasks, result.merged);
       store.applySync(latest, result.agreed, key);
       if (current.canWrite && !tasks.equal(latest, result.merged)) again = true;

@@ -20,7 +20,11 @@
       const saved = JSON.parse(storage.get('localStorage', KEY) || '{}');
       return {
         tasks: app.tasks.normalize(saved.tasks),
+<<<<<<< HEAD
         base: app.tasks.normalize(saved.base),   
+=======
+        base: app.tasks.normalize(saved.base),  
+>>>>>>> e953934 (Added authentication and admin panel features)
         target: String(saved.target || '')       
       };
     } catch {
@@ -38,12 +42,20 @@
     get tasks() { return state.tasks; },
     get base() { return state.base; },
     get target() { return state.target; },
+<<<<<<< HEAD
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
     commit(tasks) {
       state = { ...state, tasks };
       const saved = persist();
       emit('user');
       return saved;
     },
+<<<<<<< HEAD
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
     applySync(tasks, base, target) {
       state = { tasks, base, target };
       persist();

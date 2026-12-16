@@ -11,6 +11,10 @@
   const error = $('#github-error');
   const field = (name) => form.elements.namedItem(name);
   let target = null;
+<<<<<<< HEAD
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
   function detect() {
     const host = location.hostname.match(/^([^.]+)\.github\.io$/i);
     return {

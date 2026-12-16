@@ -24,7 +24,6 @@
     return svg;
   }
 
-  /** `data-key` lets focus survive a re-render. */
   function keyed(node, key, label) {
     node.dataset.key = key;
     if (label) node.setAttribute('aria-label', label);
@@ -45,7 +44,8 @@
     const time = el('time', { dateTime: task.createdAt, textContent: `Created ${dateFormat.format(new Date(task.createdAt))}` });
     const meta = el('p', { className: 'task-meta' }, [
       el('span', { className: `pill pill-${task.priority}`, textContent: `${LABELS[task.priority]} priority` }),
-      time
+      time,
+      ...(task.dueDate ? [el('span', { className: 'due-date', textContent: `Due ${new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(`${task.dueDate}T00:00:00`))}` })] : [])
     ]);
 
     return [
@@ -65,11 +65,13 @@
       Object.entries(LABELS).map(([value, label]) => el('option', { value, textContent: `${label} priority` })));
     select.value = draft.priority;
     keyed(select, `priority:${draft.id}`, 'Priority');
+    const due = el('input', { type: 'date', name: 'dueDate', value: draft.dueDate || '' });
+    keyed(due, `due:${draft.id}`, 'Expected completion date');
     const cancel = el('button', { type: 'button', className: 'btn', textContent: 'Cancel' });
     cancel.dataset.action = 'cancel';
 
     return [el('form', { className: 'edit-form', noValidate: true }, [
-      input, select,
+      input, select, due,
       el('button', { type: 'submit', className: 'btn btn-primary', textContent: 'Save' }),
       cancel
     ])];

@@ -17,7 +17,6 @@
 
   const validDate = (value, fallback) => (Number.isNaN(Date.parse(value)) ? fallback : value);
 
-  /** Turns untrusted data (JSON file, localStorage) into a safe task list. */
   function normalize(list) {
     if (!Array.isArray(list)) return [];
     const seen = new Set();
@@ -34,17 +33,18 @@
         priority: cleanPriority(item.priority),
         completed: item.completed === true,
         createdAt,
-        updatedAt: validDate(item.updatedAt, createdAt)
+        updatedAt: validDate(item.updatedAt, createdAt),
+        dueDate: /^\d{4}-\d{2}-\d{2}$/.test(item.dueDate || '') ? item.dueDate : ''
       });
     }
     return result;
   }
 
-  function create(title, priority) {
+  function create(title, priority, dueDate = '') {
     const clean = cleanTitle(title);
     if (!clean) return null;
     const stamp = now();
-    return { id: newId(), title: clean, priority: cleanPriority(priority), completed: false, createdAt: stamp, updatedAt: stamp };
+    return { id: newId(), title: clean, priority: cleanPriority(priority), completed: false, createdAt: stamp, updatedAt: stamp, dueDate: /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? dueDate : '' };
   }
 
   const update = (list, id, changes) =>
@@ -79,7 +79,7 @@
   const same = (a, b) =>
     a === b || Boolean(a && b &&
       a.title === b.title && a.priority === b.priority &&
-      a.completed === b.completed && a.createdAt === b.createdAt);
+      a.completed === b.completed && a.createdAt === b.createdAt && (a.dueDate || '') === (b.dueDate || ''));
 
   const equal = (a, b) => {
     if (a.length !== b.length) return false;
@@ -87,7 +87,11 @@
     return a.every((task) => same(task, map.get(task.id)));
   };
 
+<<<<<<< HEAD
  
+=======
+
+>>>>>>> e953934 (Added authentication and admin panel features)
   function merge(base, local, remote) {
     const index = (list) => new Map(list.map((task) => [task.id, task]));
     const [b, l, r] = [index(base), index(local), index(remote)];

@@ -1,25 +1,20 @@
-## About
+# Todo list
 
-This is a todo app I built with plain HTML, CSS and JavaScript. There is no framework, no build step and no server. Your tasks are saved in `data/tasks.json` inside this repository, and the app reads and writes that file through the GitHub REST API.
+A todo application built with HTML5, CSS3 and vanilla JavaScript. Task data is stored in a JSON file in this repository through the GitHub Contents API. There are no frameworks, build steps, databases or backend services.
 
-## What you can do
+**Live app:** `https://<your-username>.github.io/todo-application/`
 
-| | | |
-|:---|:---|:---|
-| ➕ **Add tasks**<br>Type a name, pick a priority | ✏️ **Edit tasks**<br>Change the name or priority | 🗑️ **Delete safely**<br>A dialog asks you to confirm |
-| ✅ **Complete or reopen**<br>One tick on the checkbox | 🗂️ **Three views**<br>All, Pending, Completed, with counts | 🚦 **Priority**<br>🔴 High · 🟠 Medium · 🔵 Low |
-| 🕒 **Creation date**<br>Shown on every task | 🔎 **Search**<br>Find tasks as you type | ↕️ **Filter and sort**<br>By priority, date or title |
-| 📱 **Responsive**<br>Phone, tablet and desktop | 🌙 **Dark theme**<br>Easy on the eyes | 📡 **Works offline**<br>Syncs when you are back online |
+## Features
 
-## Built with
-
-| Part | Used for |
-|------|----------|
-| HTML5 | Page structure |
-| CSS3 | Styling and responsive layout |
-| JavaScript | App logic and the GitHub API calls (Fetch) |
-| GitHub | Source code, hosting (Pages) and data storage |
-
+- Add, edit and delete tasks, with a confirmation before deleting
+- Mark tasks completed or pending
+- All, Pending and Completed views, each with a live count
+- Priority: High, Medium, Low
+- Creation date on every task
+- Search, filter by priority, and sort by date, priority or title
+- Responsive layout for phone, tablet and desktop, with light and dark themes
+- Keyboard accessible, with visible focus and reduced-motion support
+- Works offline and syncs when the connection returns
 
 ## Project structure
 
@@ -154,4 +149,20 @@ The app retries up to five times. If both sides edited the same task, the newer 
 
 ## Tested
 
-Checked in a browser against a simulated GitHub API: all features above, forced save conflicts, a broken and a missing data file, read-only mode, and screen widths from 320 to 1280 px. Please repeat the basics on your own account after publishing.
+Checked in Chromium against a simulated GitHub API: every feature above, two forced `409` conflicts, a corrupt and a missing data file, read-only mode, token handling, and layouts at 320, 390, 768 and 1280 px. It has not been run against a real GitHub account, so repeat the main steps after publishing.
+
+## Screenshots
+
+These use sample tasks and a simulated GitHub account.
+
+| Desktop | Dark theme |
+|---|---|
+| ![Desktop](screenshots/desktop.png) | ![Dark](screenshots/desktop-dark.png) |
+
+| Tablet | Mobile |
+|---|---|
+| ![Tablet](screenshots/tablet.png) | ![Mobile](screenshots/mobile.png) |
+
+| GitHub settings | Delete confirmation |
+|---|---|
+| ![Settings](screenshots/github-settings.png) | ![Delete](screenshots/delete-confirmation.png) |

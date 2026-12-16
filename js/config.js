@@ -6,3 +6,4 @@ TodoApp.config = Object.freeze({
   branch: 'main',
   path: 'data/tasks.json'
 });
+

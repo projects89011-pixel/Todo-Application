@@ -20,10 +20,19 @@
     <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9m0-5v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5m0 5v-5h-5"/></symbol>
   </svg>
 
-  <div class="app">
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <h1>Todo Portal</h1>
+      <p id="auth-intro">Enter the portal password to continue.</p>
+      <form id="portal-form"><label for="portal-password">Portal password</label><input id="portal-password" type="password" required autocomplete="current-password"><button class="btn btn-primary" type="submit">Continue</button></form>
+      <form id="user-login-form" hidden><label for="login-username">Username</label><input id="login-username" required autocomplete="username"><label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password"><p class="field-error" id="login-error" hidden>Invalid username or password.</p><button class="btn btn-primary" type="submit">Login</button></form>
+      <p class="auth-note">Need an account? Ask your administrator to create one.</p>
+    </div>
+  </section>
+  <div class="app" id="todo-app" hidden>
     <header class="topbar">
       <h1>Todo list</h1>
-      <p class="progress-text" id="progress-text"></p>
+      <p class="progress-text" id="progress-text"></p><a class="btn btn-quiet" href="admin/">Admin</a><button class="btn btn-quiet" type="button" id="logout-btn">Logout</button>
     </header>
 
     <section class="sync" aria-labelledby="sync-heading">
@@ -42,6 +51,7 @@
       <form class="composer" id="add-form" novalidate>
         <label for="new-title">New task</label>
         <input id="new-title" name="title" type="text" maxlength="200" placeholder="What needs doing?" autocomplete="off" aria-describedby="title-error">
+        <label for="new-due-date">Expected completion date</label><input id="new-due-date" name="dueDate" type="date">
         <p class="field-error" id="title-error" role="alert" hidden>Type a task name before adding it.</p>
         <div class="composer-row">
           <fieldset class="segmented">
@@ -134,6 +144,7 @@
   <p class="toast" id="toast" role="status"></p>
   <noscript><p class="toast show">This app needs JavaScript.</p></noscript>
 
+  <script src="js/auth.js"></script>
   <script src="js/config.js"></script>
   <script src="js/tasks.js"></script>
   <script src="js/store.js"></script>
