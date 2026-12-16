@@ -18,6 +18,15 @@
       "createdAt": "2026-12-16T15:03:55.560Z",
       "updatedAt": "2026-12-16T15:03:55.560Z",
       "dueDate": "2026-12-18"
+    },
+    {
+      "id": "c82833f9-e6e6-42ed-8a5f-caa4a5c229a2",
+      "title": "trip",
+      "priority": "medium",
+      "completed": false,
+      "createdAt": "2026-12-16T15:04:16.799Z",
+      "updatedAt": "2026-12-16T15:04:16.799Z",
+      "dueDate": "2026-12-27"
     }
   ]
 }
