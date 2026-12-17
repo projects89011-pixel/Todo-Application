@@ -1,8 +1,0 @@
-body { min-height: 100vh; padding: 2rem 1rem; background: var(--bg, #f5f6f7); color: var(--text, #20242a); font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
-.admin-wrap { width: min(38rem, 100%); margin: 0 auto; }
-.admin-wrap > a { display: inline-block; margin-bottom: 1rem; color: inherit; }
-.admin-card { padding: 1.5rem; background: var(--surface, white); border: 1px solid var(--line, #ddd); border-radius: 14px; }
-.admin-card form { display: grid; gap: .75rem; }
-.admin-card input { width: 100%; min-height: 44px; padding: .65rem; border: 1px solid var(--line, #ccc); border-radius: 8px; font: inherit; }
-.admin-card h2 { margin-top: 1.5rem; }
-#user-list { padding-left: 1.25rem; }

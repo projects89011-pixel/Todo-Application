@@ -1,8 +1,11 @@
 (function (app) {
   'use strict';
 
-  const KEY = 'todo-application:data';
+  const DATA_PREFIX = 'todo-application:data:user:';
+  const currentUser = () => (sessionStorage.getItem('todo-application:logged-in-user') || 'guest').trim().toLowerCase();
+  const keyForUser = () => DATA_PREFIX + encodeURIComponent(currentUser());
   const listeners = new Set();
+
   const storage = {
     get(area, key) {
       try { return window[area].getItem(key); } catch { return null; }
@@ -17,15 +20,11 @@
 
   function read() {
     try {
-      const saved = JSON.parse(storage.get('localStorage', KEY) || '{}');
+      const saved = JSON.parse(storage.get('localStorage', keyForUser()) || '{}');
       return {
         tasks: app.tasks.normalize(saved.tasks),
-<<<<<<< HEAD
         base: app.tasks.normalize(saved.base),   
-=======
-        base: app.tasks.normalize(saved.base),  
->>>>>>> e953934 (Added authentication and admin panel features)
-        target: String(saved.target || '')       
+        target: String(saved.target || '')      
       };
     } catch {
       return { tasks: [], base: [], target: '' };
@@ -34,7 +33,12 @@
 
   let state = read();
 
-  const persist = () => storage.set('localStorage', KEY, JSON.stringify(state));
+  window.addEventListener('todo-application:user-changed', () => {
+    state = read();
+    emit('user-changed');
+  });
+
+  const persist = () => storage.set('localStorage', keyForUser(), JSON.stringify(state));
   const emit = (origin) => listeners.forEach((listener) => listener(origin));
 
   app.storage = storage;
@@ -42,20 +46,14 @@
     get tasks() { return state.tasks; },
     get base() { return state.base; },
     get target() { return state.target; },
-<<<<<<< HEAD
-=======
 
->>>>>>> e953934 (Added authentication and admin panel features)
     commit(tasks) {
       state = { ...state, tasks };
       const saved = persist();
       emit('user');
       return saved;
     },
-<<<<<<< HEAD
-=======
 
->>>>>>> e953934 (Added authentication and admin panel features)
     applySync(tasks, base, target) {
       state = { tasks, base, target };
       persist();
@@ -64,8 +62,9 @@
 
     subscribe(listener) { listeners.add(listener); }
   };
+
   window.addEventListener('storage', (event) => {
-    if (event.key === KEY) {
+    if (event.key === keyForUser()) {
       state = read();
       emit('tab');
     }

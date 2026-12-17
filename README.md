@@ -136,3 +136,13 @@ Change `PORTAL_PASSWORD` in `js/auth.js` and `ADMIN_PIN` in `admin/admin.js` bef
 ## GitHub read-only status
 
 The “Read only” status in the screenshot is not a task-app bug: it means the app can read the public GitHub JSON file but does not have permission to write changes. To enable saving changes to GitHub, connect a fine-grained personal access token for the target repository with **Contents: Read and write** permission. If no token is configured, tasks still save in that browser's localStorage, but they will not be committed to GitHub. Never paste a token into source files or commit it to GitHub.
+
+## One shared GitHub repository, separate tasks per user
+
+Connect the Todo application to **one** GitHub repository once. All signed-in users use that same repository, branch and token. The app stores each user's tasks in a different JSON file, based on their username:
+
+- Rohit → `data/users/rohit/tasks.json`
+- Siva → `data/users/siva/tasks.json`
+- Pranesh → `data/users/pranesh/tasks.json`
+
+When a user logs in, the app loads and syncs only that user's file. Logging out and signing in as another user switches to that user's own file. No separate GitHub repository or token is needed for each user. The GitHub token must have Contents: Read and write permission for the shared repository.

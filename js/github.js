@@ -26,10 +26,7 @@
     if (token) headers.Authorization = `Bearer ${token}`;
     let response;
     try {
-<<<<<<< HEAD
-=======
      
->>>>>>> e953934 (Added authentication and admin panel features)
       response = await fetch(API + path, { method, headers, body: body && JSON.stringify(body), cache: 'no-store' });
     } catch {
       throw new GitHubError('Could not reach GitHub. Check your connection.', 0);
@@ -43,10 +40,7 @@
 
   const repoPath = ({ owner, repo }) => `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   const filePath = (target) => `${repoPath(target)}/contents/${target.path.split('/').map(encodeURIComponent).join('/')}`;
-<<<<<<< HEAD
-=======
 
->>>>>>> e953934 (Added authentication and admin panel features)
   function encode(text) {
     let binary = '';
     for (const byte of new TextEncoder().encode(text)) binary += String.fromCharCode(byte);
@@ -57,16 +51,13 @@
     const binary = atob(base64.replace(/\s/g, ''));
     return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
   }
-<<<<<<< HEAD
-=======
 
-  
->>>>>>> e953934 (Added authentication and admin panel features)
   async function check(target, token) {
     const repo = await request(repoPath(target), { token });
     await request(`${repoPath(target)}/branches/${encodeURIComponent(target.branch)}`, { token });
     return { canWrite: Boolean(token && repo.permissions && repo.permissions.push) };
   }
+
   async function read(target, token) {
     let file;
     try {
@@ -91,10 +82,7 @@
     }
     return { tasks: app.tasks.normalize(list), sha: file.sha };
   }
-<<<<<<< HEAD
-=======
-  
->>>>>>> e953934 (Added authentication and admin panel features)
+
   async function write(target, token, tasks, sha, message) {
     const text = `${JSON.stringify({ version: 1, tasks }, null, 2)}\n`;
     const body = { message, content: encode(text), branch: target.branch };

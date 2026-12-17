@@ -4,13 +4,8 @@
   const { store, tasks, ui } = app;
   const { $ } = ui;
   const filters = { status: 'all', priority: 'all', query: '', sort: 'newest' };
-<<<<<<< HEAD
   let editing = null;      
   let enteringId = null;   
-=======
-  let editing = null;     
-  let enteringId = null;  
->>>>>>> e953934 (Added authentication and admin panel features)
   let pendingDelete = null;
 
   const render = () => {
@@ -27,6 +22,7 @@
     const target = $(`[data-key="${CSS.escape(`${action}:${id}`)}"]`);
     (target || $('#new-title')).focus();
   }
+
   $('#add-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -48,10 +44,7 @@
     $('#title-error').hidden = true;
     event.target.removeAttribute('aria-invalid');
   });
-<<<<<<< HEAD
-=======
 
->>>>>>> e953934 (Added authentication and admin panel features)
   const list = $('#task-list');
   const idOf = (node) => node.closest('.task').dataset.id;
 
@@ -89,6 +82,7 @@
       dialog.showModal();
     }
   });
+
   list.addEventListener('input', (event) => {
     if (editing && event.target.name) editing[event.target.name] = event.target.value;
   });
@@ -119,6 +113,7 @@
     }
     pendingDelete = null;
   });
+
   document.querySelectorAll('[data-status]').forEach((button) =>
     button.addEventListener('click', () => { filters.status = button.dataset.status; render(); }));
   $('#search').addEventListener('input', (event) => { filters.query = event.target.value; render(); });
@@ -130,6 +125,7 @@
     $('#filter-priority').value = 'all';
     render();
   });
+
   filters.sort = $('#sort').value;
   filters.priority = $('#filter-priority').value;
   filters.query = $('#search').value;

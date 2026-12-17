@@ -1,9 +1,8 @@
 window.TodoApp = window.TodoApp || {};
 
 TodoApp.config = Object.freeze({
-  owner: '',                  
+  owner: '',                    
   repo: 'todo-application',
   branch: 'main',
   path: 'data/tasks.json'
 });
-

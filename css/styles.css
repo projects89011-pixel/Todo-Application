@@ -137,6 +137,7 @@ main { grid-area: main; display: flex; flex-direction: column; gap: 1rem; min-wi
     padding-block: 3rem;
   }
 }
+
 .sync { border-top: 1px solid var(--line); padding-top: 1rem; }
 .sync-status { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .sync-status::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border-radius: 50%; background: var(--line-strong); }

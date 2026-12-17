@@ -87,11 +87,6 @@
     return a.every((task) => same(task, map.get(task.id)));
   };
 
-<<<<<<< HEAD
- 
-=======
-
->>>>>>> e953934 (Added authentication and admin panel features)
   function merge(base, local, remote) {
     const index = (list) => new Map(list.map((task) => [task.id, task]));
     const [b, l, r] = [index(base), index(local), index(remote)];
